@@ -1,0 +1,146 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 C:\msys64\tmp\ccGwt3xg.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccGwt3xg.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccGwt3xg.o
+ .group         0x00000000        0xc C:\msys64\tmp\ccDBT8nL.o
+ .group         0x00000000        0xc C:\msys64\tmp\ccDBT8nL.o
+ .data          0x00000000        0x0 C:\msys64\tmp\ccDBT8nL.o
+ .bss           0x00000000        0x0 C:\msys64\tmp\ccDBT8nL.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+RAM              0x20000000         0x00018000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\msys64\tmp\ccGwt3xg.o
+LOAD C:\msys64\tmp\ccDBT8nL.o
+                0x20018000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000      0x194
+ *(.isr_vector)
+ .isr_vector    0x08000000      0x194 C:\msys64\tmp\ccGwt3xg.o
+                0x08000000                __Vectors
+
+.text           0x08000194       0xcc
+ *(.text*)
+ .text.Reset_Handler
+                0x08000194       0x40 C:\msys64\tmp\ccGwt3xg.o
+                0x08000194                Reset_Handler
+ .text.Default_Handler
+                0x080001d4       0x14 C:\msys64\tmp\ccGwt3xg.o
+                0x080001d4                DebugMon_Handler
+                0x080001d4                HardFault_Handler
+                0x080001d4                SysTick_Handler
+                0x080001d4                PendSV_Handler
+                0x080001d4                NMI_Handler
+                0x080001d4                UsageFault_Handler
+                0x080001d4                Default_Handler
+                0x080001d4                MemManage_Handler
+                0x080001d4                SVC_Handler
+                0x080001d4                BusFault_Handler
+ .text          0x080001e8       0x78 C:\msys64\tmp\ccDBT8nL.o
+                0x0800020c                main
+ *(.rodata*)
+
+.glue_7         0x08000260        0x0
+ .glue_7        0x08000260        0x0 linker stubs
+
+.glue_7t        0x08000260        0x0
+ .glue_7t       0x08000260        0x0 linker stubs
+
+.vfp11_veneer   0x08000260        0x0
+ .vfp11_veneer  0x08000260        0x0 linker stubs
+
+.v4_bx          0x08000260        0x0
+ .v4_bx         0x08000260        0x0 linker stubs
+
+.iplt           0x08000260        0x0
+ .iplt          0x08000260        0x0 C:\msys64\tmp\ccGwt3xg.o
+
+.rel.dyn        0x08000260        0x0
+ .rel.iplt      0x08000260        0x0 C:\msys64\tmp\ccGwt3xg.o
+
+.data           0x20000000        0x0 load address 0x08000260
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+                0x08000260                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x08000260
+ .igot.plt      0x20000000        0x0 C:\msys64\tmp\ccGwt3xg.o
+
+.bss            0x20000000        0x0 load address 0x08000260
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _ebss = .
+OUTPUT(build/stm32f401re.elf elf32-littlearm)
+LOAD linker stubs
+
+.note.GNU-stack
+                0x00000000        0x0
+ .note.GNU-stack
+                0x00000000        0x0 C:\msys64\tmp\ccGwt3xg.o
+
+.ARM.attributes
+                0x00000000       0x2f
+ .ARM.attributes
+                0x00000000       0x21 C:\msys64\tmp\ccGwt3xg.o
+ .ARM.attributes
+                0x00000021       0x2e C:\msys64\tmp\ccDBT8nL.o
+
+.comment        0x00000000       0x46
+ .comment       0x00000000       0x46 C:\msys64\tmp\ccDBT8nL.o
+                                 0x47 (size before relaxing)
+
+.debug_line     0x00000000      0x177
+ .debug_line    0x00000000       0x77 C:\msys64\tmp\ccGwt3xg.o
+ .debug_line    0x00000077      0x100 C:\msys64\tmp\ccDBT8nL.o
+
+.debug_line_str
+                0x00000000       0x7f
+ .debug_line_str
+                0x00000000       0x7f C:\msys64\tmp\ccGwt3xg.o
+
+.debug_info     0x00000000      0x178
+ .debug_info    0x00000000       0xb4 C:\msys64\tmp\ccGwt3xg.o
+ .debug_info    0x000000b4       0xc4 C:\msys64\tmp\ccDBT8nL.o
+
+.debug_abbrev   0x00000000       0xac
+ .debug_abbrev  0x00000000       0x26 C:\msys64\tmp\ccGwt3xg.o
+ .debug_abbrev  0x00000026       0x86 C:\msys64\tmp\ccDBT8nL.o
+
+.debug_aranges  0x00000000       0x48
+ .debug_aranges
+                0x00000000       0x28 C:\msys64\tmp\ccGwt3xg.o
+ .debug_aranges
+                0x00000028       0x20 C:\msys64\tmp\ccDBT8nL.o
+
+.debug_str      0x00000000     0x39f7
+ .debug_str     0x00000000     0x39f7 C:\msys64\tmp\ccGwt3xg.o
+                                0x13b (size before relaxing)
+ .debug_str     0x000039f7        0x0 C:\msys64\tmp\ccDBT8nL.o
+                               0x3a7c (size before relaxing)
+
+.debug_rnglists
+                0x00000000       0x19
+ .debug_rnglists
+                0x00000000       0x19 C:\msys64\tmp\ccGwt3xg.o
+
+.debug_macro    0x00000000      0xe74
+ .debug_macro   0x00000000       0x54 C:\msys64\tmp\ccDBT8nL.o
+ .debug_macro   0x00000054      0xad2 C:\msys64\tmp\ccDBT8nL.o
+ .debug_macro   0x00000b26      0x34e C:\msys64\tmp\ccDBT8nL.o
+
+.debug_frame    0x00000000       0x54
+ .debug_frame   0x00000000       0x54 C:\msys64\tmp\ccDBT8nL.o
