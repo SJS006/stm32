@@ -1,22 +1,43 @@
-# STM32F401RE bare-metal scheduler project
+# STM32F401RE GPIO LED Blink
 
-This learning project uses direct register programming with the GNU Arm
-toolchain, Make, OpenOCD, and GDB. The firmware does not use HAL, CMSIS, vendor
-device headers, generated startup code, or C runtime startup.
+A small bare-metal firmware project for blinking the green LD2 LED on the
+NUCLEO-F401RE board. It is currently focused on GPIO setup and direct register
+access; we will expand this README as the project grows.
 
-## Initial layout
+## What it does
 
-- `src/startup/startup_stm32f401xe.s` — vector table and reset sequence
-- `src/app/main.c` — enables GPIOA and blinks the NUCLEO-F401RE's LD2 on PA5
-- `include/` — handwritten register definitions will go here
-- `linker/stm32f401re.ld` — Flash/SRAM layout and C data-section symbols
-- `Makefile` — builds the ELF and raw binary, and provides OpenOCD flash/debug targets
+The program enables the GPIOA peripheral clock, configures PA5 as a general-
+purpose output, then repeatedly sets and resets PA5 to blink LD2. The LED delay
+is a software loop, so its duration depends on the processor clock and compiler
+settings.
 
-The reset handler copies `.data` from Flash to SRAM, clears `.bss`, and calls
-`main`. The vector table reserves all 85 external IRQ slots; until an IRQ gets
-a real handler, it stops in `Default_Handler`.
+The code accesses STM32 registers directly. It does not use HAL, CMSIS, or
+vendor device headers.
 
-Run `make` with the GNU Arm Toolchain and GNU Make available to build
-`build/stm32f401re.elf` and `build/stm32f401re.bin`. The LED delay is a temporary
-software loop, so its timing depends on the clock and compiler settings. We
-will replace it with a hardware timer when we add SysTick.
+## Build
+
+Install the Arm GNU Toolchain and GNU Make, then run from this directory:
+
+```sh
+make
+```
+
+The build creates:
+
+- `build/stm32f401re.elf` — linked firmware with symbols and debug information
+- `build/stm32f401re.bin` — raw firmware image
+- `build/stm32f401re.map` — linker memory and symbol report
+
+To remove generated build files, run `make clean`.
+
+## Source files
+
+- `src/app/main.c` — enables GPIOA and blinks LD2 through PA5
+- `src/startup/startup_stm32f401xe.s` — vector table and reset handler
+- `linker/stm32f401re.ld` — Flash and SRAM memory layout
+- `Makefile` — builds the ELF, binary, and map file
+
+## References
+
+- ST RM0368, *STM32F401xB/C and STM32F401xD/E reference manual* — RCC and GPIO registers
+- ST UM1724, *STM32 Nucleo-64 boards user manual* — LD2 connection on the NUCLEO-F401RE
