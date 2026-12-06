@@ -32,8 +32,7 @@ __Vectors:
     .word   DebugMon_Handler
     .word   0                       /* Reserved */
     .word   PendSV_Handler
-    .word   SysTick_Handler
-
+    .word   SysTick_Handler           /* SysTick; application overrides the weak default */
     /* STM32F401 external IRQ slots, IRQn 0..84. */
     .rept   85
     .word   Default_Handler
@@ -104,3 +103,6 @@ WEAK_DEFAULT PendSV_Handler
 WEAK_DEFAULT SysTick_Handler
 
 .section .note.GNU-stack, "", %progbits
+
+
+
